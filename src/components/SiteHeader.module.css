@@ -1,98 +1,189 @@
-/* Plain-CSS port of the Learning Portal's Tailwind header, value for value.
-   Font and line-height are pinned to Tailwind's defaults so it renders the
-   same here as on the portal, regardless of this app's Inter body type. */
-
 .header {
+  --clinic-blue: #3d4dad;
+  --header-inset: 37px;
+  --search-inset: 80px;
   position: relative;
-  z-index: 400; /* keep the Research dropdown above the toolkit's sticky navbar (z 300) */
-  width: 100%;
+  z-index: 400;
   background: #fff;
-  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  line-height: 1.5;
+  color: #000;
+  font: 400 16px/1.4 Avenir, "Avenir Next", Arial, sans-serif;
+}
+
+.header * { box-sizing: border-box; }
+
+.header a,
+.header button {
+  color: inherit;
+  text-decoration: none;
+}
+
+.header button {
+  font: inherit;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.header :is(a, button):hover { color: var(--clinic-blue); }
+
+.header :is(a, input, button):focus-visible {
+  outline: 2px solid var(--clinic-blue);
+  outline-offset: 2px;
 }
 
 .inner {
   display: flex;
-  width: 100%;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 32px 24px;
+  height: 143px;
+  padding: 21px var(--search-inset) 0 var(--header-inset);
 }
 
-.logos { display: flex; align-items: center; gap: 20px; }
-.logos a { display: block; }
+.logos {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 22.5px;
+  margin-top: 3px;
+}
 
-.logo { display: block; height: 32px; width: auto; }
+.logos a,
+.logos img { display: block; }
 
-.divider { height: 32px; width: 1px; background: #94a3b8; }
+.clinicLogo { width: 219px; height: 32px; }
+.duspLogo { width: 67px; height: 67px; }
+.divider { width: 3px; height: 42px; background: #292929; transform: translateY(-1px); }
 
-.nav { display: none; align-items: center; gap: 32px; }
+.nav {
+  display: grid;
+  grid-template-columns: 121fr 121fr 116fr 162fr 140fr;
+  width: min(660px, 100%);
+  align-items: center;
+  margin-left: auto;
+}
 
-.item { position: relative; }
+.item { position: relative; min-width: 0; }
 
 .link {
   display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  height: 50px;
   white-space: nowrap;
-  font-size: 17px;
-  color: #1e293b;
-  transition: color .15s cubic-bezier(.4, 0, .2, 1);
+  padding-left: 45px;
 }
-.link:hover { color: #4a5fc4; }
 
-.highlighted { color: #4a5fc4; }
-.highlighted:hover { color: #33459c; }
+.header button.disclosure {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  left: 100%;
+  top: 0;
+  width: 24px;
+  height: 24px;
+  z-index: 1;
+}
 
-.chevron { width: 18px; height: 18px; }
+.disclosure svg { width: 16px; height: 16px; }
+
+@media (min-width: 1040px) {
+  .header button.disclosure[data-section="Research"] {
+    top: 13px;
+    left: auto;
+    right: -12px;
+    color: var(--clinic-blue);
+  }
+
+  .disclosure[data-section="Research"] svg { width: 22px; height: 22px; }
+  .disclosure[data-section="About"]:not(:hover, :focus-visible, [aria-expanded="true"]) svg { opacity: 0; }
+}
 
 .dropdown {
-  visibility: hidden;
   position: absolute;
-  right: 0;
+  right: -43px;
   top: 100%;
-  z-index: 50;
-  white-space: nowrap;
-  background: #f1f5f9;
-  padding-top: 8px;
-  opacity: 0;
-  transition: opacity .15s cubic-bezier(.4, 0, .2, 1);
-}
-.item:hover .dropdown,
-.item:focus-within .dropdown { visibility: visible; opacity: 1; }
-
-.dropdownLink {
-  display: block;
-  padding: 8px 24px;
+  min-width: max-content;
+  padding: 7px 0 0;
   text-align: right;
-  font-size: 17px;
-  color: #1e293b;
-}
-.dropdownLink:hover { background: #e2e8f0; color: #4a5fc4; }
-
-.search { color: #0f172a; transition: color .15s cubic-bezier(.4, 0, .2, 1); }
-.search:hover { color: #4a5fc4; }
-
-.searchIcon { display: block; width: 20px; height: 20px; }
-
-/* Tailwind breakpoints: sm 640, md 768, lg 1024, xl 1280 */
-@media (min-width: 640px) {
-  .inner { padding-top: 40px; padding-bottom: 40px; }
-  .logo, .divider { height: 40px; }
 }
 
-@media (min-width: 768px) {
-  .nav { display: flex; }
+.dropdown a {
+  display: block;
+  background: #f1f1f1;
+  padding: 5px 10px;
+  line-height: 21px;
 }
 
-@media (min-width: 1024px) {
-  .inner { padding-left: 40px; padding-right: 64px; }
-  .nav { gap: 48px; }
+.dropdown a:hover { background: #e7e7e7; }
+
+.header button.search,
+.header button.menu {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
 }
 
-@media (min-width: 1280px) {
-  .inner { padding-right: 96px; }
-  .nav { gap: 76px; }
-  .search { margin-left: -12px; }
+.header button.search { margin-left: 59px; }
+.header button.menu { display: none; }
+.search svg, .menu svg { width: 24px; height: 24px; }
+
+.searchForm {
+  position: absolute;
+  z-index: 2;
+  right: var(--search-inset);
+  top: 100%;
+  display: flex;
+  gap: 8px;
+  background: #fff;
+  box-shadow: 0 4px 12px #0002;
+  padding: 12px;
+  max-width: calc(100% - 20px);
+}
+
+.searchForm[hidden] { display: none; }
+.searchForm input { min-width: 0; border: 1px solid #777; padding: 6px 8px; font: inherit; }
+
+@media (max-width: 1200px) {
+  .header { --search-inset: clamp(20px, calc(50vw - 520px), 80px); }
+  .link { padding-left: clamp(0px, calc(28.125vw - 292.5px), 45px); }
+}
+
+@media (max-width: 1039px) {
+  .header { --header-inset: 10px; --search-inset: 10px; }
+
+  .inner {
+    height: 64px;
+    padding-top: 0;
+    align-items: flex-start;
+    padding-bottom: 10px;
+  }
+
+  .logos { margin: 13px auto 0 0; gap: 10px; }
+  .clinicLogo { width: 102px; height: 15px; }
+  .duspLogo { width: 28px; height: 28px; }
+  .divider { width: 1px; height: 23px; transform: none; }
+
+  .header button.search { width: 28px; margin: 9px 0 0; }
+  .header button.menu { display: grid; order: 1; width: 30px; margin: 9px 0 0 10px; }
+
+  .nav {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    width: 100%;
+    background: #fff;
+    box-shadow: 0 4px 12px #0002;
+    max-height: min(65vh, 520px);
+    overflow-y: auto;
+  }
+
+  .nav[data-open="true"] { display: block; }
+  .link { justify-content: flex-start; height: 44px; padding: 0 56px 0 20px; }
+
+  .header button.disclosure { left: auto; right: 8px; width: 44px; height: 44px; }
+  .disclosure svg { width: 16px; height: 16px; }
+  .dropdown { position: static; text-align: left; min-width: 0; padding: 0; }
+  .dropdown a { padding: 10px 20px 10px 32px; }
 }
