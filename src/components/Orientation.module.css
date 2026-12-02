@@ -463,3 +463,15 @@
   line-height: 1.55;
   margin-bottom: 12px;
 }
+
+@media (max-width: 899px), (max-height: 540px) {
+  .navbarEmbedded { display: none; }
+  :global(html[data-embed]) .contents { position: static; }
+  :global(html[data-embed]) .header { padding-block: 20px; }
+  :global(html[data-embed]) .section,
+  :global(html[data-embed]) .contents { scroll-margin-top: var(--scroll-offset); }
+}
+
+@media (max-height: 540px) {
+  :global(html[data-embed]) .layout { grid-template-columns: minmax(0, 1fr); }
+}

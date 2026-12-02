@@ -5,6 +5,7 @@ import styles from './Modal.module.css';
 
 export default function GlossaryModal({ onClose }) {
   const [search, setSearch] = useState('');
+  const focusSearch = window.matchMedia('(pointer: fine) and (min-height: 541px)').matches;
   useEffect(() => {
     const handleKeyDown = (event) => event.key === 'Escape' && onClose();
     document.addEventListener('keydown', handleKeyDown);
@@ -26,7 +27,7 @@ export default function GlossaryModal({ onClose }) {
             <h2 className={styles.modalTitle} id="glossary-title">Glossary</h2>
             <p className={styles.modalSubtitle}>{glossary.length} terms defined</p>
           </div>
-          <button className={styles.closeBtn} onClick={onClose} aria-label="Close"><IconClose size={18} /></button>
+          <button className={styles.closeBtn} onClick={onClose} aria-label="Close" autoFocus={!focusSearch}><IconClose size={18} /></button>
         </div>
 
         <div className={styles.modalSearch}>
@@ -37,7 +38,7 @@ export default function GlossaryModal({ onClose }) {
             aria-label="Search glossary"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            autoFocus
+            autoFocus={focusSearch}
           />
         </div>
 

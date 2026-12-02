@@ -39,6 +39,8 @@
 }
 .downloadBtn:hover { background: var(--terra); color: #fff; }
 
+.description { margin-bottom: 12px; }
+
 /* ---- Print / "Download as PDF": print only the template, including whatever the user typed ---- */
 @media print {
   .headerActions, .note { display: none !important; }
@@ -312,4 +314,10 @@
 .sigLabel {
   font-size: 12px;
   color: var(--muted);
+}
+
+@media screen and (max-width: 480px) {
+  .downloadBtn { padding-inline: 8px; }
+  .downloadLabel { display: none; }
+  .input, .textarea, .select, .tableInput { font-size: 16px; }
 }

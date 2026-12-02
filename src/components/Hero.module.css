@@ -338,3 +338,32 @@
   :global(html[data-embed]) .heroBannerInner { padding: 34px 0 30px; }
   :global(html[data-embed]) .heroTitle { font-size: clamp(28px, 8vw, 38px); }
 }
+
+@media (max-width: 700px) {
+  .heroBanner,
+  .heroBannerInner { min-height: 0; }
+
+  .heroBannerInner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .heroCopy, .heroSide { min-width: 0; width: 100%; }
+}
+
+@media (max-width: 899px), (max-height: 540px) {
+  :global(html[data-embed]) .sectionNav { display: none; }
+
+  :global(html[data-embed]) .heroBannerInner {
+    padding: 20px 0;
+    gap: 20px;
+  }
+
+  :global(html[data-embed]) .heroKicker { margin-bottom: 8px; }
+  :global(html[data-embed]) .heroTitle { font-size: clamp(26px, 4.5vw, 38px); line-height: 1.1; }
+  :global(html[data-embed]) .heroSubtitle { margin-top: 10px; line-height: 1.5; }
+  :global(html[data-embed]) .heroActions { margin-top: 16px; }
+  :global(html[data-embed]) .heroFigure img { height: clamp(110px, 32vh, 170px); }
+  :global(html[data-embed]) .directory { padding-top: 30px; }
+}

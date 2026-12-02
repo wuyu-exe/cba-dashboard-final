@@ -86,7 +86,7 @@
 
 .disclosure svg { width: 16px; height: 16px; }
 
-@media (min-width: 1040px) {
+@media (min-width: 1040px) and (min-height: 541px) {
   .header button.disclosure[data-section="Research"] {
     top: 13px;
     left: auto;
@@ -150,7 +150,7 @@
   .link { padding-left: clamp(0px, calc(28.125vw - 292.5px), 45px); }
 }
 
-@media (max-width: 1039px) {
+@media (max-width: 1039px), (max-height: 540px) {
   .header { --header-inset: 10px; --search-inset: 10px; }
 
   .inner {

@@ -25,24 +25,22 @@ export default function TemplateModal({ templateId, onClose }) {
     <div className={styles.overlay} onClick={(e) => e.target === e.currentTarget && onClose()}>
       <div className={`${styles.modal} ${styles.modalWide} ${tStyles.printArea}`} role="dialog" aria-modal="true" aria-labelledby="template-title">
         <div className={styles.modalHeader}>
-          <div>
-            {step && (
-              <span className={tStyles.stepTag} style={{ background: step.color }}>
-                Step {step.number}: {step.title}
-              </span>
-            )}
-            <h2 className={styles.modalTitle} id="template-title">{tmpl.title}</h2>
-            <p className={styles.modalSubtitle}><GlossaryText>{tmpl.description}</GlossaryText></p>
-          </div>
+          <h2 className={styles.modalTitle} id="template-title">{tmpl.title}</h2>
           <div className={tStyles.headerActions}>
-            <button className={tStyles.downloadBtn} onClick={() => window.print()}>
-              <IconDownload size={13} /> Download as PDF
+            <button className={tStyles.downloadBtn} onClick={() => window.print()} aria-label="Download as PDF">
+              <IconDownload size={13} /> <span><span className={tStyles.downloadLabel}>Download as </span>PDF</span>
             </button>
             <button className={styles.closeBtn} onClick={onClose} aria-label="Close"><IconClose size={18} /></button>
           </div>
         </div>
 
         <div className={styles.modalBody}>
+          {step && (
+            <span className={tStyles.stepTag} style={{ background: step.color }}>
+              Step {step.number}: {step.title}
+            </span>
+          )}
+          <p className={`${styles.modalSubtitle} ${tStyles.description}`}><GlossaryText>{tmpl.description}</GlossaryText></p>
           <div className={tStyles.note}>
             Fill this template in on screen, then use “Download as PDF” to save a copy with your answers in it.
             That opens your browser’s save dialog — choose “Save as PDF” as the destination. Nothing you type is

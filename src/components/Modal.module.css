@@ -132,6 +132,21 @@
 }
 
 
+@media screen and (max-height: 540px) {
+  .overlay { padding: 8px; }
+
+  .modal {
+    max-height: calc(100vh - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+
+  .modalHeader { padding: 8px 12px; gap: 8px; }
+  .modalTitle { font-size: 17px; }
+  .modalSearch { padding: 6px 12px; }
+  .search { font-size: 16px; }
+  .modalBody { min-height: 0; padding: 10px 12px; }
+}
+
 @media print {
   /* Unpick the fixed, scroll-clipped overlay so the form flows across pages. */
   .overlay {

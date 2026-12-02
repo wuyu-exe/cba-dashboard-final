@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import Hero from './components/Hero';
+import CompactNavigation from './components/CompactNavigation';
 import BeforeYouBegin from './components/BeforeYouBegin';
 import StepAccordion from './components/StepAccordion';
 import ResourceLibrary from './components/ResourceLibrary';
@@ -11,7 +12,7 @@ import TemplateModal from './components/TemplateModal';
 import GlossaryText, { GlossaryLinkScope } from './components/GlossaryText';
 import Orientation from './components/Orientation';
 import { steps } from './data/dashboardContent';
-import { isEmbed, reportHeight } from './embed';
+import { isEmbed, reportHeight, scrollToSection } from './embed';
 import styles from './App.module.css';
 
 // The review asked us to drop Municipal/Developer role personalization and write for a
@@ -32,19 +33,19 @@ export default function App() {
   const openOrientation = (sectionId) => {
     setOrientationSection(typeof sectionId === 'string' ? sectionId : null);
     setShowOrientation(true);
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
   const returnToToolkit = () => {
     setShowOrientation(false);
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
   const returnToSection = (sectionId) => {
     setShowOrientation(false);
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
-        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+        scrollToSection(sectionId);
       });
     });
   };
@@ -52,6 +53,24 @@ export default function App() {
   return (
     <div className={styles.app}>
       <SiteHeader />
+      {isEmbed && (
+        <CompactNavigation
+          title={showOrientation ? 'Toolkit orientation' : 'CBA Toolkit'}
+          links={showOrientation ? [
+            ['Toolkit home', returnToToolkit],
+            ['Contents', () => scrollToSection('orientation-contents')],
+            ['Six steps', () => returnToSection('steps')],
+            ['Resources', () => returnToSection('resources')],
+            ['Glossary', () => setGlossaryOpen(true)],
+          ] : [
+            ['Orientation', openOrientation],
+            ['Before you begin', () => scrollToSection('before-you-begin')],
+            ['Six steps', () => scrollToSection('steps')],
+            ['Resources', () => scrollToSection('resources')],
+            ['Glossary', () => setGlossaryOpen(true)],
+          ]}
+        />
+      )}
       {showOrientation ? (
         <GlossaryLinkScope scopeKey="orientation">
           <Orientation

@@ -1,5 +1,6 @@
 import { landingPage } from '../data/dashboardContent';
 import { orientation } from '../data/orientation';
+import { scrollToSection as scrollTo } from '../embed';
 import offshoreWindVisit from '../assets/photos/offshore-wind-visit.jpg';
 import publicationCover from '../assets/photos/cba-enforceability-publication.jpg';
 import { IconArrowDown } from './Icons';
@@ -15,15 +16,9 @@ const SPOTLIGHT = {
 };
 
 export default function Hero({ embed = false, onGlossaryOpen, onOpenOrientation }) {
-  const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-
   return (
     <>
       <header className={styles.hero} id="home">
-      {/* Embedded, the host page supplies the header, branding and global nav, so
-          we drop ours: two site navs stacked leave a reader unable to tell which
-          one governs what. The same links return below the banner as section
-          navigation, where they read as page furniture. */}
       {!embed && (
         <nav className={styles.navbar} aria-label="Primary navigation">
           <button className={styles.navBrand} type="button" onClick={() => scrollTo('home')}>

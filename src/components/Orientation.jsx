@@ -1,3 +1,4 @@
+import { scrollToSection } from '../embed';
 import { useEffect, useState } from 'react';
 import { orientation } from '../data/orientation';
 import { landingPage } from '../data/dashboardContent';
@@ -216,13 +217,12 @@ export default function Orientation({ embed = false, initialSection, onBack, onG
 
   useEffect(() => {
     if (!initialSection) {
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, behavior: 'instant' });
       return;
     }
     // Wait for layout before scrolling to the requested section.
-    requestAnimationFrame(() => {
-      document.getElementById(initialSection)?.scrollIntoView({ block: 'start' });
-    });
+    const frame = requestAnimationFrame(() => scrollToSection(initialSection, 'instant'));
+    return () => cancelAnimationFrame(frame);
   }, [initialSection]);
 
   // Highlights the contents entry for whichever section currently occupies the
@@ -245,8 +245,6 @@ export default function Orientation({ embed = false, initialSection, onBack, onG
 
     return () => observer.disconnect();
   }, []);
-
-  const jumpTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 
   return (
     <div className={styles.page}>
@@ -278,7 +276,7 @@ export default function Orientation({ embed = false, initialSection, onBack, onG
       </header>
 
       <div className={styles.layout}>
-        <aside className={styles.contents} aria-label="Contents">
+        <aside className={styles.contents} id="orientation-contents" aria-label="Contents">
           <p className={styles.contentsLabel}>Contents</p>
           <ol>
             {orientation.sections.map((section) => (
@@ -286,7 +284,7 @@ export default function Orientation({ embed = false, initialSection, onBack, onG
                 <button
                   type="button"
                   className={activeSection === section.id ? styles.contentsLinkActive : styles.contentsLink}
-                  onClick={() => jumpTo(section.id)}
+                  onClick={() => scrollToSection(section.id)}
                   aria-current={activeSection === section.id ? 'true' : undefined}
                 >
                   <span>{section.number}</span>
